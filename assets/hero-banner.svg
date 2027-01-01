@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="MCP Server &amp; OpenTelemetry Tracing Kit">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F1F7F9"/><stop offset="100%" stop-color="#DEEDF2"/></linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0E7490"/><stop offset="100%" stop-color="#6366F1"/></linearGradient>
+    <radialGradient id="orbGlow" cx="78%" cy="42%" r="48%"><stop offset="0%" stop-color="#0E7490" stop-opacity="0.22"/><stop offset="60%" stop-color="#6366F1" stop-opacity="0.06"/><stop offset="100%" stop-color="#F1F7F9" stop-opacity="0"/></radialGradient>
+    <pattern id="microGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0F172A" stroke-opacity="0.055" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="360" rx="22" fill="url(#bgGrad)"/>
+  <rect width="1200" height="360" rx="22" fill="url(#microGrid)"/>
+  <rect width="1200" height="360" rx="22" fill="url(#orbGlow)"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#accentBar)"/>
+  <rect x="56" y="48" width="324" height="28" rx="14" fill="#0E7490" fill-opacity="0.16" stroke="#0E7490" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="72" cy="62" r="4" fill="#0E7490"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/></circle>
+  <text x="84" y="66" fill="#0E7490" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">AGENTIC SYSTEMS · MCP &amp; OTEL TRACING</text>
+  <text x="56" y="132" fill="#0F252E" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="35" font-weight="800" letter-spacing="-0.6">MCP Server &amp; OpenTelemetry Tracing Kit</text>
+  <text x="56" y="162" fill="#6366F1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">mcp-server-otel-tracing  ·  Arctic Mist &amp; Signal Teal</text>
+  <text x="56" y="206" fill="#4B6975" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5">Model Context Protocol tool registry, capability-scoped auth,</text>
+  <text x="56" y="232" fill="#4B6975" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5">structured argument repair, agentic tool loop, and OpenTelemetry span tracing.</text>
+  <rect x="56" y="274" width="166" height="32" rx="8" fill="#FFFFFF" stroke="#0E7490" stroke-opacity="0.42" stroke-width="1.1"/><text x="139.0" y="295" text-anchor="middle" fill="#0F252E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">MCP Tool Registry</text>
+  <rect x="234" y="274" width="158" height="32" rx="8" fill="#FFFFFF" stroke="#0E7490" stroke-opacity="0.42" stroke-width="1.1"/><text x="313.0" y="295" text-anchor="middle" fill="#0F252E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Scoped Tool Auth</text>
+  <rect x="404" y="274" width="166" height="32" rx="8" fill="#FFFFFF" stroke="#0E7490" stroke-opacity="0.42" stroke-width="1.1"/><text x="487.0" y="295" text-anchor="middle" fill="#0F252E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">OTel Span Tracing</text>
+  <g transform="translate(815, 55)">
+    <rect x="0" y="0" width="330" height="245" rx="18" fill="#FFFFFF" fill-opacity="0.9" stroke="#0E7490" stroke-opacity="0.38" stroke-width="1.2"/>
+    <text x="24" y="34" fill="#4B6975" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">DISTRIBUTED TRACE SPANS</text>
+    <rect x="26" y="58" width="268" height="22" rx="6" fill="#0E7490" fill-opacity="0.22" stroke="#0E7490" stroke-width="1.2"/>
+    <rect x="26" y="58" width="120" height="22" rx="6" fill="#0E7490"><animate attributeName="width" values="110;250;110" dur="3.4s" repeatCount="indefinite"/></rect>
+    <rect x="52" y="96" width="190" height="22" rx="6" fill="#6366F1" fill-opacity="0.22" stroke="#6366F1" stroke-width="1.2"/>
+    <rect x="52" y="96" width="90" height="22" rx="6" fill="#6366F1"><animate attributeName="width" values="70;175;70" dur="2.9s" repeatCount="indefinite"/></rect>
+    <rect x="86" y="134" width="168" height="22" rx="6" fill="#0E7490" fill-opacity="0.22" stroke="#0E7490" stroke-width="1.2"/>
+    <rect x="86" y="134" width="80" height="22" rx="6" fill="#0E7490" opacity="0.85"><animate attributeName="width" values="60;155;60" dur="3.1s" repeatCount="indefinite"/></rect>
+    <rect x="132" y="172" width="144" height="22" rx="6" fill="#6366F1" fill-opacity="0.22" stroke="#6366F1" stroke-width="1.2"/>
+    <rect x="132" y="172" width="76" height="22" rx="6" fill="#6366F1" opacity="0.85"><animate attributeName="width" values="55;135;55" dur="2.5s" repeatCount="indefinite"/></rect>
+    <text x="26" y="222" fill="#4B6975" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">0ms           12ms           28ms           45ms</text>
+  </g>
+</svg>

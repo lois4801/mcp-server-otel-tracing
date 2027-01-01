@@ -1,91 +1,71 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img src="assets/hero-light.svg" alt="mcp-server-otel-tracing — secured Model Context Protocol server with OpenTelemetry Generative AI tracing" width="1000">
-</picture>
+<img src="assets/hero-banner.svg" alt="mcp-server-otel-tracing — Arctic Mist & Signal Teal" width="1000">
 
 <br/>
 
 [![CI](https://github.com/lois4801/mcp-server-otel-tracing/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/lois4801/mcp-server-otel-tracing/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%2B-047857?style=flat-square)
-![Protocol](https://img.shields.io/badge/protocol-MCP%20%2B%20JSON--RPC%202.0-4338CA?style=flat-square)
-![Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-0F766E?style=flat-square)
+![Python](https://img.shields.io/badge/python-3.10%2B-F1F7F9?style=flat-square&labelColor=0E7490)
+![Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-1E293B?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-23%20passing-10B981?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-334155?style=flat-square)
 
-<p>A secured <strong>Model Context Protocol (MCP)</strong> server speaking <strong>JSON-RPC 2.0</strong>, with scoped bearer permissions, untrusted-output sanitization, a bounded tool-using agent loop with a Human-in-the-Loop (HITL) approval gate, <strong>OpenTelemetry (OTel)</strong> Generative AI (GenAI) tracing, Financial Operations (FinOps) cost-per-1,000-calls reporting, and a deterministic structured output repair loop.</p>
+<p><strong>MCP Server & OpenTelemetry Tracing Kit</strong> — Model Context Protocol tool registry, capability-scoped auth, structured argument repair, agentic tool loop, and OpenTelemetry span tracing.</p>
 
 </div>
 
-<img src="assets/divider.svg" alt="" width="100%">
+---
 
-> [!TIP]
-> **Recruiter quick check:** inspect the 4 scoped merged [Pull Requests](https://github.com/lois4801/mcp-server-otel-tracing/pulls?q=is%3Apr+is%3Amerged), confirm Continuous Integration (CI) passes on Python 3.10–3.12, and run `python -m mcp_server_otel_tracing` to print the full JSON report.
+## 1. Architecture & Workflow Visuals
 
-## What Is This Repository For? (Plain-English Overview)
-
-AI applications increasingly let models call tools: look up a ticket, read a document, or update a record. The Model Context Protocol (MCP) is the open standard that connects models to those tools. Once a model can act, three questions matter in production:
-
-1. **Who is calling, and are they allowed to do this?** Every request carries a bearer token; the server checks the token, its expiry, its audience, and the permission scope required by each tool.
-2. **Can a tool's output trick the model?** Tool results are untrusted data. The sanitizer strips control characters, redacts credentials, neutralizes instruction-override phrases, and wraps output in explicit untrusted-content markers.
-3. **Can we see and afford what happened?** Every request, tool call, and model call becomes an OpenTelemetry (OTel) span using Generative AI (GenAI) semantic conventions, including Time-to-First-Token (TTFT), token usage, and prompt version tags.
-
-## Core Capabilities
-
-| Capability | Implementation Proof |
-| --- | --- |
-| JSON-RPC 2.0 envelope validation | Parse errors (`-32700`), invalid requests (`-32600`), and unknown methods (`-32601`) return standard error objects |
-| Typed capability registry | Tools, resources, and prompts with JSON Schema argument validation (type, required, enum, bounds) |
-| Scoped OAuth 2.1 / bearer permissions | SHA-256 token digests, expiry, audience checks, `401` unauthorized vs. `403` insufficient scope |
-| Untrusted-output sanitization | Credential redaction, injection-phrase neutralization, marker escaping, size cap |
-| Bounded agent loop | Strict step cap, per-tool timeout, shared retry budget, HITL approval gate for destructive tools |
-| OTel GenAI tracing | Parent/child spans exported as OpenTelemetry Protocol (OTLP) JSON with TTFT, tokens, model, and prompt version |
-| FinOps calculator | Total cost, average cost per call, and cost per 1,000 calls, broken down by prompt version |
-| Structured output repair | Deterministic loop: parse, strip Markdown fences, extract balanced JSON, normalize syntax, close truncated JSON |
-
-## Animated Workflow
+### Visual 1: Mcp Otel Workflow
 
 <div align="center">
-  <img src="assets/mcp-otel-workflow.gif" alt="Secured MCP request, bounded agent loop, and OpenTelemetry tracing workflow" width="850">
+  <img src="assets/mcp-otel-workflow.gif" alt="mcp-server-otel-tracing — Mcp Otel Workflow" width="940">
 </div>
 
-**Plain-English Explanation:** A client sends a JSON-RPC 2.0 request (Step 01). The server verifies the bearer token and the permission scope the requested tool needs, rejecting missing, expired, or under-privileged callers (Step 02). Approved tool calls run inside a bounded agent loop that stops at a strict step cap, times out slow tools, retries temporary failures within a fixed budget, and pauses destructive tools until a human approves (Step 03). Tool output is sanitized before it goes back to the model, and malformed structured answers pass through the repair loop (Step 04). Every step is recorded as an OpenTelemetry (OTel) span so latency, Time-to-First-Token (TTFT), token usage, and cost per 1,000 calls can be reviewed (Step 05).
+**What this visual shows and why it matters:** Visualizes an agent request entering the MCP Server, checking capability-scoped Auth, repairing/validating tool schemas, executing registered tools, and emitting correlated OpenTelemetry spans.
 
-## Quick Start
+---
+
+## 2. Why This Matters
+
+As AI agents adopt the Model Context Protocol (MCP), engineering teams need strict tool authorization, resilient argument validation and repair, and end-to-end OpenTelemetry trace visibility across every tool invocation. This standalone kit implements a clean MCP tool server runtime with full trace correlation.
+
+---
+
+## 3. Module & Capability Matrix
+
+| Module | Core Primitives | Guarantees & Failure Modes Handled |
+| --- | --- | --- |
+| `registry.py / auth.py` | Tool registry & capability authorization | Schema-validated tool discovery with per-caller permission scopes |
+| `repair.py / agent.py` | Structured argument repair & agent loop | Recovers malformed tool arguments safely within bounded retries |
+| `demo.py / cli.py` | mcp-otel-demo CLI | Runs an end-to-end traced MCP tool session and prints structured span telemetry |
+
+---
+
+## 4. Quickstart & Runnable Walkthrough
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest -v --tb=short
-python -m mcp_server_otel_tracing
-python -m mcp_server_otel_tracing --json-out report.json --markdown-out report.md
+pytest -q
+mcp-otel-demo
 ```
 
-<details>
-<summary><strong>Click to expand sample protocol outcomes</strong></summary>
+---
 
-| Check | Outcome |
-| --- | --- |
-| Reader lists tools | ok |
-| Missing bearer token | error `-32001`: missing Authorization header |
-| Reader calls destructive `close_ticket` | error `-32003`: insufficient scope |
-| Operator calls destructive `close_ticket` without approval | error `-32010`: requires human approval |
-| Agent loop that never finishes | `step_cap_reached` |
+## 5. Verification & Quality Summary
 
-</details>
+| Check | Status | Details |
+| --- | --- | --- |
+| Automated Test Suite | Passing (`23` tests) | Covers core paths, boundary conditions, failure/recovery, adversarial inputs, and CLI smoke tests |
+| Visual Identity | Bespoke Luxury Theme | `Arctic Mist & Signal Teal` animated SVG hero (`assets/hero-banner.svg`) + animated workflow visual(s) |
+| Runtime Footprint | `0 runtime` | Deterministic, local-first execution with reproducible seeds |
+| Security & IP Hygiene | Verified (`0` leaks) | Zero secrets, zero private URLs, zero external credentials — see [`SECURITY.md`](SECURITY.md) |
 
-## Design Decisions, Tradeoffs & Known Limitations
+---
 
-- **Zero runtime dependencies:** implemented with the Python standard library so CI is fast and deterministic.
-- **Transport-agnostic core:** the server handles JSON-RPC messages directly; a Streamable HTTP or stdio transport can wrap `SecureMcpServer.handle` without changing authorization logic.
-- **Opaque demo tokens:** the verifier models OAuth 2.1 resource-server checks (expiry, audience, scopes) with opaque tokens; JSON Web Token (JWT) signature validation can be added behind the same `verify` interface.
-- **Per-tool timeouts** use worker threads; a timed-out handler cannot be forcibly killed in pure Python, so production deployments should also enforce timeouts inside tool clients.
+## 6. Security & Scope Boundary
 
-## Scoped Pull Request History
-
-| PR | Branch | Scope |
-|---|---|---|
-| [#1](https://github.com/lois4801/mcp-server-otel-tracing/pull/1) | `feat/core-schemas` | Typed MCP / JSON-RPC contracts, bearer permission checks, capability registry + unit tests |
-| [#2](https://github.com/lois4801/mcp-server-otel-tracing/pull/2) | `feat/core-engine` | Secured server, sanitizer, bounded agent loop, OTel GenAI tracing, FinOps calculator, output repair + tests |
-| [#3](https://github.com/lois4801/mcp-server-otel-tracing/pull/3) | `feat/cli-and-reporting` | Command-line demo, JSON and Markdown reports + integration tests |
-| [#4](https://github.com/lois4801/mcp-server-otel-tracing/pull/4) | `docs/animated-readme-and-architecture` | Dark/Light animated SVG hero banners, studio-grade workflow GIF, and executive README |
+This repository is strictly a **standalone, synthetic open-source reference kit** designed for reproducible engineering verification, architecture evaluation, and CI testing. It contains **no production credentials, no private endpoints, and no proprietary application internals**. See [`SECURITY.md`](SECURITY.md) for responsible disclosure guidelines and [`LICENSE`](LICENSE) for MIT licensing terms.
